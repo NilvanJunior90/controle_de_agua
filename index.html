@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><script src="https://myhub.ia.br/canvas-vendor/tailwind.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Controle de Água</title>
+  <!-- Tailwind CSS é injetado automaticamente pelo canvas -->
+  <!-- CSS próprio do app -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-blue-50 min-h-screen flex items-center justify-center p-4 font-sans">
+
+  <!-- Card principal do app -->
+  <main class="bg-white w-full max-w-md rounded-2xl shadow-xl p-6 text-center">
+
+    <!-- Ícone de gota d'água em SVG -->
+    <div class="flex justify-center mb-4">
+      <svg class="w-16 h-16 text-blue-500" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 2c-5.33 5.33-8 8-8 11s3.58 6 8 6 8-2 8-6-2.67-5.67-8-11zm0 14c-1.66 0-3-1.34-3-3 0-1.5 1.5-3.5 3-5.5 1.5 2 3 4 3 5.5 0 1.66-1.34 3-3 3z"/>
+      </svg>
+    </div>
+
+    <h1 class="text-2xl font-bold text-blue-900 mb-2">Controle de Água</h1>
+    <p class="text-gray-600 mb-6">Acompanhe quantos ml você bebeu hoje.</p>
+
+    <!-- Campo para definir a meta diária -->
+    <label class="block text-left text-sm font-medium text-gray-700 mb-1" for="meta">
+      Meta diária (ml)
+    </label>
+    <input 
+      id="meta" 
+      type="number" 
+      value="2000" 
+      min="1"
+      class="w-full border border-gray-300 rounded-lg px-4 py-2 mb-6 focus:outline-none focus:ring-2 focus:ring-blue-500"
+    >
+
+    <!-- Painel de progresso -->
+    <div class="bg-blue-100 rounded-xl p-4 mb-6">
+      <p class="text-4xl font-extrabold text-blue-700 mb-1">
+        <span id="consumido">0</span> <span class="text-xl">ml</span>
+      </p>
+      <p class="text-gray-600 text-sm">
+        de <span id="metaExibida">2000</span> ml — faltam <span id="faltam">2000</span> ml
+      </p>
+    </div>
+
+    <!-- Barra de progresso -->
+    <div class="w-full bg-gray-200 rounded-full h-4 mb-6 overflow-hidden">
+      <div id="barra" class="bg-blue-500 h-4 rounded-full barra-transicao" style="width: 0%"></div>
+    </div>
+
+    <!-- Mensagem de parabéns (só aparece quando atinge a meta) -->
+    <p id="mensagem" class="hidden text-green-600 font-semibold mb-4">
+      🎉 Parabéns! Você atingiu sua meta!
+    </p>
+
+    <!-- Botões para adicionar água -->
+    <div class="grid grid-cols-2 gap-3 mb-4">
+      <button onclick="adicionarAgua(200)" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 rounded-lg transition">
+        + 200 ml
+      </button>
+      <button onclick="adicionarAgua(250)" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 rounded-lg transition">
+        + 250 ml
+      </button>
+      <button onclick="adicionarAgua(300)" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 rounded-lg transition">
+        + 300 ml
+      </button>
+      <button onclick="adicionarAgua(500)" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 rounded-lg transition">
+        + 500 ml
+      </button>
+    </div>
+
+    <!-- Botões de ação extras -->
+    <div class="flex gap-3 mb-4">
+      <button onclick="adicionarAguaPersonalizada()" class="flex-1 bg-teal-500 hover:bg-teal-600 text-white font-semibold py-3 rounded-lg transition">
+        Outro valor
+      </button>
+      <button onclick="resetar()" class="flex-1 bg-red-400 hover:bg-red-500 text-white font-semibold py-3 rounded-lg transition">
+        Zerar
+      </button>
+    </div>
+
+    <!-- Botão para salvar o registro do dia -->
+    <button onclick="salvarRegistroDoDia()" class="w-full bg-green-500 hover:bg-green-600 text-white font-semibold py-3 rounded-lg transition mb-4">
+      💾 Salvar registro de hoje
+    </button>
+
+    <!-- Botão para mostrar/esconder o histórico -->
+    <button onclick="alternarHistorico()" class="w-full bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 rounded-lg transition mb-4">
+      📊 Ver média deste mês
+    </button>
+
+    <!-- Área de histórico e média -->
+    <section id="historico" class="historico">
+      <h2 class="text-lg font-bold text-gray-800 mb-2">Histórico do mês</h2>
+      <p class="text-gray-700 mb-2">
+        Média do mês: <span id="mediaMes" class="font-bold text-blue-700">0</span> ml/dia
+      </p>
+      <p class="text-gray-700 mb-3">
+        Dias registrados: <span id="diasRegistrados" class="font-bold">0</span>
+      </p>
+      <div id="listaHistorico">
+        <!-- Aqui entram os dias salvos -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- JavaScript do app -->
+  <script src="script.js"></script>
+</body>
+</html>
