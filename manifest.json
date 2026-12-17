@@ -1,0 +1,16 @@
+{
+  "name": "Controle de Água",
+  "short_name": "Água",
+  "description": "Acompanhe quantos ml de água você bebeu hoje.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3b82f6",
+  "icons": [
+    {
+      "src": "icone-agua.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
