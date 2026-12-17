@@ -175,9 +175,28 @@ function formatarData(dataString) {
   return `${dia}/${mes}/${ano}`;
 }
 
-// Atualiza a tela sempre que a meta for alterada
-document.getElementById('meta').addEventListener('input', atualizarTela);
+// Salva a meta diária no celular/navegador
+function salvarMeta() {
+  const metaInput = document.getElementById('meta');
+  const meta = parseInt(metaInput.value) || 2000;
+  localStorage.setItem('metaAgua', meta);
+}
 
-// Carrega o registro de hoje e inicia a tela
+// Carrega a meta diária salva quando o app abre
+function carregarMeta() {
+  const metaSalva = localStorage.getItem('metaAgua');
+  if (metaSalva !== null) {
+    document.getElementById('meta').value = parseInt(metaSalva);
+  }
+}
+
+// Atualiza a tela sempre que a meta for alterada
+document.getElementById('meta').addEventListener('input', function() {
+  atualizarTela();
+  salvarMeta();
+});
+
+// Carrega a meta salva e o registro de hoje
+carregarMeta();
 carregarRegistroDoDia();
 atualizarTela();
