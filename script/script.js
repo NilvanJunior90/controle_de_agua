@@ -1,4 +1,4 @@
-// Variável que guarda quanto de água já foi bebido
+// Variável que guarda quanto de água já foi bebido hoje
 let consumido = 0;
 
 // Função para atualizar a tela
@@ -34,6 +34,7 @@ function atualizarTela() {
 // Função chamada ao clicar nos botões de quantidade
 function adicionarAgua(quantidade) {
   consumido = consumido + quantidade;
+  salvarRegistroAutomatico(); // Salva sozinho toda vez que bebe água
   atualizarTela();
 }
 
@@ -54,6 +55,7 @@ function adicionarAguaPersonalizada() {
 function resetar() {
   if (confirm('Tem certeza que deseja zerar o contador?')) {
     consumido = 0;
+    salvarRegistroAutomatico(); // Salva o zero também
     atualizarTela();
   }
 }
@@ -75,8 +77,8 @@ function obterMesAtual() {
   return `${ano}-${mes}`;
 }
 
-// Salva o consumo do dia no histórico
-function salvarRegistroDoDia() {
+// Salva o consumo do dia automaticamente no histórico
+function salvarRegistroAutomatico() {
   const dataHoje = obterDataHoje();
   const mesAtual = obterMesAtual();
 
@@ -92,8 +94,20 @@ function salvarRegistroDoDia() {
 
   // Guarda de volta no navegador
   localStorage.setItem('historicoAgua', JSON.stringify(historico));
+}
 
-  alert(`Registro de ${dataHoje} salvo: ${consumido} ml`);
+// Carrega o registro do dia atual quando o app abre
+function carregarRegistroDoDia() {
+  const dataHoje = obterDataHoje();
+  const mesAtual = obterMesAtual();
+  const historico = JSON.parse(localStorage.getItem('historicoAgua')) || {};
+
+  // Se existir registro para hoje, usa ele. Se não, começa do zero.
+  if (historico[mesAtual] && historico[mesAtual][dataHoje] !== undefined) {
+    consumido = historico[mesAtual][dataHoje];
+  } else {
+    consumido = 0;
+  }
 }
 
 // Calcula a média do mês atual
@@ -164,5 +178,6 @@ function formatarData(dataString) {
 // Atualiza a tela sempre que a meta for alterada
 document.getElementById('meta').addEventListener('input', atualizarTela);
 
-// Inicia a tela
+// Carrega o registro de hoje e inicia a tela
+carregarRegistroDoDia();
 atualizarTela();
